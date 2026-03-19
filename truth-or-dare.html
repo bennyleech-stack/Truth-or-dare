@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRUTH OR DARE 💥</title>
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fce4ec;
+    --card: #fff0f5;
+    --card-border: rgba(255,255,255,0.9);
+    --hot-pink: #e91e8c;
+    --deep-pink: #c2185b;
+    --purple: #7b1fa2;
+    --teal: #00897b;
+    --green: #2e7d32;
+    --green-bright: #43a047;
+    --text: #3a1a2e;
+    --text-muted: #9c4d70;
+    --yellow: #f9a825;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--text);
+  }
+
+  /* Swirly background */
+  .stars {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .stars::before, .stars::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.55);
+    animation: swirlSpin 18s linear infinite;
+  }
+  .stars::before {
+    width: 700px; height: 700px;
+    top: -200px; left: -200px;
+    border-width: 3px 3px 0 0;
+    animation-duration: 22s;
+  }
+  .stars::after {
+    width: 500px; height: 500px;
+    bottom: -150px; right: -100px;
+    border-width: 0 0 3px 3px;
+    animation-direction: reverse;
+    animation-duration: 16s;
+  }
+  @keyframes swirlSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  /* Extra swirl SVG overlays */
+  .swirl-extra {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(255,255,255,0.45) 0%, transparent 40%),
+      radial-gradient(ellipse at 80% 90%, rgba(255,255,255,0.35) 0%, transparent 40%),
+      radial-gradient(ellipse at 60% 40%, rgba(255,182,213,0.3) 0%, transparent 50%);
+  }
+
+  .container {
+    position: relative; z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 24px 0 16px;
+  }
+  .title {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(3rem, 10vw, 5rem);
+    line-height: 0.95;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, var(--deep-pink) 0%, var(--purple) 60%, var(--hot-pink) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 8px rgba(194,24,91,0.25));
+    animation: titlePulse 3s ease-in-out infinite;
+  }
+  @keyframes titlePulse {
+    0%,100% { filter: drop-shadow(0 2px 8px rgba(194,24,91,0.25)); }
+    50% { filter: drop-shadow(0 4px 16px rgba(123,31,162,0.35)); }
+  }
+  .subtitle {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* PLAYERS SECTION */
+  .section-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .players-area {
+    background: rgba(255,255,255,0.75);
+    border: 1.5px solid var(--card-border);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 20px rgba(194,24,91,0.08);
+  }
+  .player-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 36px;
+    margin-bottom: 12px;
+  }
+  .player-tag {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: default;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+  }
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .player-tag.active {
+    box-shadow: 0 0 0 3px var(--deep-pink), 0 0 16px rgba(194,24,91,0.3);
+    transform: scale(1.08);
+  }
+  .player-tag .remove-btn {
+    background: rgba(0,0,0,0.15);
+    border: none;
+    color: white;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 1;
+  }
+  .add-player-row {
+    display: flex;
+    gap: 8px;
+  }
+  .player-input {
+    flex: 1;
+    background: rgba(255,255,255,0.9);
+    border: 1.5px solid rgba(194,24,91,0.25);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .player-input:focus { border-color: var(--hot-pink); }
+  .player-input::placeholder { color: var(--text-muted); opacity: 0.6; }
+  .add-btn {
+    background: var(--hot-pink);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.1rem;
+    padding: 10px 18px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform 0.1s, box-shadow 0.2s;
+  }
+  .add-btn:hover { transform: scale(1.05); box-shadow: 0 0 16px rgba(233,30,140,0.4); }
+  .add-btn:active { transform: scale(0.97); }
+
+  /* CURRENT PLAYER DISPLAY */
+  .current-player-banner {
+    display: none;
+    text-align: center;
+    background: rgba(255,255,255,0.75);
+    border: 1.5px solid rgba(194,24,91,0.3);
+    border-radius: 16px;
+    padding: 12px 20px;
+    margin-bottom: 14px;
+    font-size: 1rem;
+    color: var(--text-muted);
+    box-shadow: 0 4px 16px rgba(194,24,91,0.08);
+  }
+  .current-player-banner span {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.5rem;
+    color: var(--deep-pink);
+  }
+
+  /* CHOICE BUTTONS */
+  .choice-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .choice-btn {
+    border: none;
+    border-radius: 20px;
+    padding: 22px 16px;
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(1.8rem, 6vw, 2.4rem);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.2s;
+    letter-spacing: 1px;
+  }
+  .choice-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .choice-btn:hover::before { opacity: 1; }
+  .choice-btn:hover { transform: translateY(-4px); }
+  .choice-btn:active { transform: scale(0.96); }
+
+  .truth-btn {
+    background: linear-gradient(135deg, #ff6b35, #ff3cac);
+    color: white;
+    box-shadow: 0 8px 30px rgba(255,60,172,0.4);
+  }
+  .truth-btn:hover { box-shadow: 0 12px 40px rgba(255,60,172,0.6); }
+
+  .dare-btn {
+    background: linear-gradient(135deg, #00f0ff, #bf00ff);
+    color: white;
+    box-shadow: 0 8px 30px rgba(0,240,255,0.4);
+  }
+  .dare-btn:hover { box-shadow: 0 12px 40px rgba(0,240,255,0.6); }
+
+  .btn-emoji { display: block; font-size: 2rem; margin-bottom: 4px; }
+  .btn-sub { display: block; font-family: 'Nunito', sans-serif; font-size: 0.75rem; font-weight: 700; opacity: 0.8; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* CARD DISPLAY */
+  .card-area {
+    perspective: 1000px;
+    margin-bottom: 14px;
+    min-height: 0;
+  }
+  .challenge-card {
+    display: none;
+    background: var(--card);
+    border-radius: 24px;
+    padding: 32px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid transparent;
+    animation: cardSlide 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes cardSlide {
+    from { transform: translateY(30px) scale(0.9); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+  }
+  .challenge-card.truth-card { border-color: rgba(194,24,91,0.4); background: linear-gradient(135deg, #fff0f7, #fce4ec); }
+  .challenge-card.dare-card { border-color: rgba(0,137,123,0.4); background: linear-gradient(135deg, #e0f2f1, #f3fffe); }
+
+  .card-type-label {
+    font-family: 'Boogaloo', cursive;
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.85;
+  }
+  .truth-card .card-type-label { color: var(--deep-pink); }
+  .dare-card .card-type-label { color: var(--teal); }
+
+  .card-emoji { font-size: 3rem; display: block; margin-bottom: 12px; animation: bounce 0.6s 0.2s both; }
+  @keyframes bounce {
+    0% { transform: scale(0) rotate(-20deg); }
+    60% { transform: scale(1.2) rotate(5deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+
+  .card-text {
+    font-size: clamp(1.1rem, 4vw, 1.35rem);
+    font-weight: 900;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  /* CONFETTI BG decoration on card */
+  .card-deco {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  /* ACTION BTNS */
+  .action-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+    animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .done-btn {
+    width: 100%;
+    border: none;
+    border-radius: 18px;
+    padding: 20px;
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.6rem;
+    cursor: pointer;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #2e7d32, #43a047);
+    color: white;
+    font-weight: 900;
+    box-shadow: 0 6px 24px rgba(46,125,50,0.35);
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .done-btn:hover { transform: scale(1.03); box-shadow: 0 10px 32px rgba(46,125,50,0.5); }
+  .done-btn:active { transform: scale(0.97); }
+  .skip-btn {
+    width: 100%;
+    border: 1.5px solid rgba(194,24,91,0.2);
+    border-radius: 14px;
+    padding: 14px;
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.1rem;
+    cursor: pointer;
+    background: rgba(255,255,255,0.6);
+    color: var(--text-muted);
+    transition: background 0.2s, color 0.2s;
+  }
+  .skip-btn:hover { background: rgba(255,255,255,0.9); color: var(--deep-pink); }
+  .skip-btn:active { transform: scale(0.97); }
+  .random-btn { background: var(--hot-pink); color: white; font-weight: 900; box-shadow: 0 4px 20px rgba(233,30,140,0.3); border: none; border-radius: 14px; padding: 14px; font-family: 'Boogaloo', cursive; font-size: 1.1rem; cursor: pointer; }
+  .random-btn:hover { transform: scale(1.03); box-shadow: 0 6px 25px rgba(233,30,140,0.5); }
+  .random-btn:active { transform: scale(0.97); }
+
+  .hidden { display: none !important; }
+
+  /* SCOREBOARD */
+  .scoreboard {
+    background: rgba(255,255,255,0.75);
+    border: 1.5px solid var(--card-border);
+    border-radius: 20px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 20px rgba(194,24,91,0.08);
+  }
+  .score-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .score-title {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.2rem;
+    color: var(--deep-pink);
+  }
+  .round-count {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .score-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .score-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(194,24,91,0.05);
+    transition: background 0.2s;
+  }
+  .score-row.leader { background: rgba(249,168,37,0.15); border: 1px solid rgba(249,168,37,0.35); }
+  .score-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .score-name { flex: 1; font-weight: 700; font-size: 0.95rem; color: var(--text); }
+  .score-pts {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.1rem;
+    color: var(--deep-pink);
+  }
+  .score-badge { font-size: 1rem; }
+
+  /* NO PLAYERS state */
+  .no-players-msg {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    opacity: 0.6;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--deep-pink);
+    color: white;
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.1rem;
+    padding: 12px 24px;
+    border-radius: 999px;
+    z-index: 999;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    white-space: nowrap;
+    box-shadow: 0 4px 20px rgba(194,24,91,0.4);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* CHAOS FLASH */
+  .chaos-overlay {
+    position: fixed; inset: 0; z-index: 500;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.1s;
+  }
+  .chaos-overlay.flash { animation: chaosFlash 0.5s forwards; }
+  @keyframes chaosFlash {
+    0% { opacity: 0; background: rgba(233,30,140,0.3); }
+    20% { opacity: 1; }
+    40% { opacity: 0; background: rgba(0,137,123,0.2); }
+    60% { opacity: 0.5; }
+    80% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  /* COIN */
+  .coin-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .coin-label {
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  .coin-tap {
+    margin-top: 14px;
+    font-family: 'Boogaloo', cursive;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    color: var(--deep-pink);
+    animation: tapPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes tapPulse {
+    0%,100% { opacity: 0.45; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
+  .coin-scene {
+    width: 160px;
+    height: 160px;
+    perspective: 600px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .coin-scene:hover .coin:not(.flipping-truth):not(.flipping-dare):not(.returning) {
+    transform: rotateY(20deg) scale(1.05);
+  }
+  .coin {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: none;
+  }
+
+  /* TRUTH — front face, visible at rotateY(0, 360, 720...) */
+  .coin-front {
+    background: radial-gradient(circle at 35% 35%, #ff79c6, #ff3cac 50%, #c0006a);
+    transform: rotateY(0deg);
+  }
+  /* DARE — back face, visible at rotateY(180, 540, 900...) */
+  .coin-back {
+    background: radial-gradient(circle at 35% 35%, #7efeff, #00f0ff 50%, #007a99);
+    transform: rotateY(180deg);
+  }
+  /* READY overlay — sits on top of coin, toggled via JS, not part of 3D stack */
+  .coin-neutral-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #d8b4fe, #9333ea 50%, #6b21a8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    box-shadow:
+      0 0 0 5px rgba(255,255,255,0.3),
+      0 12px 40px rgba(0,0,0,0.25),
+      inset 0 2px 6px rgba(255,255,255,0.3);
+    transition: opacity 0.3s ease;
+  }
+  .coin-neutral-overlay.hidden-overlay {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Flip to truth: land at 720deg (= 2×360, clean front) */
+  .coin.flipping-truth {
+    animation: coinFlipTruth 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+  /* Flip to dare: land at 900deg (= 720 + 180, clean back) */
+  .coin.flipping-dare {
+    animation: coinFlipDare 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+  /* Return to ready: snappy half-flip */
+  .coin.returning {
+    animation: coinReturn 0.4s ease-out forwards;
+  }
+  @keyframes coinReturn {
+    0%   { transform: rotateY(var(--ret-from)) translateY(0px); }
+    45%  { transform: rotateY(var(--ret-mid))  translateY(-14px); }
+    100% { transform: rotateY(var(--ret-to))   translateY(0px); }
+  }
+  @keyframes coinFlipTruth {
+    0%   { transform: rotateY(0deg)   translateY(0px); }
+    20%  { transform: rotateY(180deg) translateY(-35px); }
+    45%  { transform: rotateY(450deg) translateY(-60px); }
+    70%  { transform: rotateY(630deg) translateY(-20px); }
+    85%  { transform: rotateY(700deg) translateY(-5px); }
+    100% { transform: rotateY(720deg) translateY(0px); }
+  }
+  @keyframes coinFlipDare {
+    0%   { transform: rotateY(0deg)   translateY(0px); }
+    20%  { transform: rotateY(180deg) translateY(-35px); }
+    45%  { transform: rotateY(450deg) translateY(-60px); }
+    70%  { transform: rotateY(810deg) translateY(-20px); }
+    85%  { transform: rotateY(880deg) translateY(-5px); }
+    100% { transform: rotateY(900deg) translateY(0px); }
+  }
+
+  .coin-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      0 0 0 5px rgba(255,255,255,0.3),
+      0 12px 40px rgba(0,0,0,0.25),
+      inset 0 2px 6px rgba(255,255,255,0.3);
+  }
+  .coin-ring {
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.35);
+    pointer-events: none;
+  }
+  .coin-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .coin-emoji { font-size: 2.4rem; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+  .coin-word {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.3rem;
+    color: white;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  /* SETUP / MODE SELECTION */
+  .mode-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .mode-btn {
+    border: 2px solid rgba(194,24,91,0.2);
+    border-radius: 16px;
+    background: rgba(255,255,255,0.6);
+    padding: 14px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s;
+  }
+  .mode-btn:hover { border-color: var(--hot-pink); background: rgba(255,255,255,0.9); }
+  .mode-btn.selected {
+    border-color: var(--hot-pink);
+    background: linear-gradient(135deg, rgba(233,30,140,0.1), rgba(194,24,91,0.08));
+    box-shadow: 0 4px 16px rgba(233,30,140,0.2);
+  }
+  .mode-icon { font-size: 1.8rem; }
+  .mode-name { font-family: 'Boogaloo', cursive; font-size: 1.1rem; color: var(--text); }
+  .mode-desc { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.5px; }
+
+  .turns-picker-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 10px 0 4px;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .turns-label { font-weight: 700; color: var(--text-muted); font-size: 0.9rem; }
+  .turns-adj {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--hot-pink);
+    background: white;
+    color: var(--hot-pink);
+    font-size: 1.3rem;
+    font-family: 'Boogaloo', cursive;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .turns-adj:hover { background: var(--hot-pink); color: white; }
+  .turns-val {
+    font-family: 'Boogaloo', cursive;
+    font-size: 2rem;
+    color: var(--deep-pink);
+    min-width: 40px;
+    text-align: center;
+  }
+
+  .start-btn {
+    width: 100%;
+    border: none;
+    border-radius: 20px;
+    padding: 22px;
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.8rem;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--deep-pink), var(--hot-pink));
+    color: white;
+    box-shadow: 0 8px 30px rgba(194,24,91,0.35);
+    transition: transform 0.15s, box-shadow 0.2s;
+    margin-top: 6px;
+    letter-spacing: 1px;
+  }
+  .start-btn:hover { transform: scale(1.02); box-shadow: 0 12px 40px rgba(194,24,91,0.5); }
+  .start-btn:active { transform: scale(0.97); }
+  .start-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  /* END GAME BUTTON (infinite mode) */
+  .end-game-btn {
+    width: 100%;
+    border: 2px solid var(--deep-pink);
+    border-radius: 14px;
+    padding: 14px;
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.1rem;
+    cursor: pointer;
+    background: rgba(255,255,255,0.7);
+    color: var(--deep-pink);
+    transition: all 0.2s;
+    margin-bottom: 20px;
+  }
+  .end-game-btn:hover { background: var(--deep-pink); color: white; }
+
+  /* WINNER SCREEN */
+  #winnerScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    overflow: hidden;
+  }
+  #confettiCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .winner-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px 30px;
+    max-width: 500px;
+    width: 90%;
+    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .winner-crown {
+    font-size: 5rem;
+    animation: crownBounce 1s ease-in-out infinite alternate;
+    display: block;
+    margin-bottom: 8px;
+  }
+  @keyframes crownBounce {
+    from { transform: translateY(0) rotate(-5deg); }
+    to   { transform: translateY(-12px) rotate(5deg); }
+  }
+  .winner-label {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(2.5rem, 10vw, 4rem);
+    background: linear-gradient(135deg, var(--deep-pink), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .winner-names {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(1.8rem, 7vw, 2.8rem);
+    color: var(--text);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .winner-score {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+  .tiebreaker-msg {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.4rem;
+    color: var(--deep-pink);
+    margin-bottom: 12px;
+  }
+  .tiebreaker-btn {
+    width: 100%;
+    border: none;
+    border-radius: 16px;
+    padding: 16px;
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.2rem;
+    cursor: pointer;
+    background: linear-gradient(135deg, #f9a825, #ff6b35);
+    color: white;
+    box-shadow: 0 6px 20px rgba(249,168,37,0.4);
+    margin-bottom: 14px;
+    transition: transform 0.15s;
+  }
+  .tiebreaker-btn:hover { transform: scale(1.02); }
+  .play-again-btn {
+    width: 100%;
+    border: none;
+    border-radius: 16px;
+    padding: 16px;
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.2rem;
+    cursor: pointer;
+    background: rgba(255,255,255,0.8);
+    color: var(--deep-pink);
+    border: 2px solid var(--deep-pink);
+    transition: all 0.2s;
+  }
+  .play-again-btn:hover { background: var(--deep-pink); color: white; }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="swirl-extra"></div>
+<div class="chaos-overlay" id="chaosOverlay"></div>
+<div class="toast" id="toast"></div>
+
+<div class="container">
+  <!-- SETUP SCREEN -->
+  <div id="setupScreen">
+    <div class="header">
+      <div class="title">TRUTH OR DARE</div>
+      <div class="subtitle">💥 Wild & Chaotic Edition 💥</div>
+    </div>
+
+    <div class="players-area">
+      <div class="section-label">👥 Add Players</div>
+      <div class="player-tags" id="playerTags"></div>
+      <div class="add-player-row">
+        <input class="player-input" id="playerInput" placeholder="Enter a name..." maxlength="20" />
+        <button class="add-btn" onclick="addPlayer()">+ Add</button>
+      </div>
+    </div>
+
+    <div class="players-area" style="margin-top:0">
+      <div class="section-label">🎮 Game Mode</div>
+      <div class="mode-btns">
+        <button class="mode-btn" id="modeCounted" onclick="selectMode('counted')">
+          <span class="mode-icon">🔢</span>
+          <span class="mode-name">Turn Limit</span>
+          <span class="mode-desc">Set turns per player</span>
+        </button>
+        <button class="mode-btn" id="modeInfinite" onclick="selectMode('infinite')">
+          <span class="mode-icon">♾️</span>
+          <span class="mode-name">Infinite</span>
+          <span class="mode-desc">Play until you stop</span>
+        </button>
+      </div>
+      <div id="turnsPickerRow" class="turns-picker-row hidden">
+        <span class="turns-label">Turns per player:</span>
+        <button class="turns-adj" onclick="adjTurns(-1)">−</button>
+        <span class="turns-val" id="turnsVal">5</span>
+        <button class="turns-adj" onclick="adjTurns(1)">+</button>
+      </div>
+    </div>
+
+    <button class="start-btn" id="startBtn" onclick="startGame()">🎉 Start Game!</button>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="gameScreen" class="hidden">
+    <div class="header">
+      <div class="title">TRUTH OR DARE</div>
+      <div class="subtitle">💥 Wild & Chaotic Edition 💥</div>
+    </div>
+
+    <!-- Current Player -->
+    <div class="current-player-banner" id="currentPlayerBanner">
+      It's <span id="currentPlayerName">?</span>'s turn!
+    </div>
+
+    <!-- Coin Flip -->
+    <div class="coin-area">
+      <p class="coin-label">Flip the coin to find out!</p>
+      <div class="coin-scene" onclick="flipCoin()" id="coinScene">
+        <div class="coin" id="coin">
+          <div class="coin-neutral-overlay" id="coinNeutral">
+            <div class="coin-inner">
+              <div class="coin-emoji">✨</div>
+              <div class="coin-word">READY</div>
+            </div>
+          </div>
+          <div class="coin-face coin-front">
+            <div class="coin-ring"></div>
+            <div class="coin-inner">
+              <div class="coin-emoji">🔥</div>
+              <div class="coin-word">TRUTH</div>
+            </div>
+          </div>
+          <div class="coin-face coin-back">
+            <div class="coin-ring"></div>
+            <div class="coin-inner">
+              <div class="coin-emoji">💀</div>
+              <div class="coin-word">DARE</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="coin-tap" id="coinTapLabel">TAP TO FLIP</p>
+    </div>
+
+    <!-- Challenge Card -->
+    <div class="card-area">
+      <div class="challenge-card" id="challengeCard">
+        <span class="card-deco" style="top:8px;right:16px">⚡</span>
+        <span class="card-deco" style="bottom:8px;left:16px">🌀</span>
+        <div class="card-type-label" id="cardTypeLabel">TRUTH</div>
+        <span class="card-emoji" id="cardEmoji">🤔</span>
+        <div class="card-text" id="cardText"></div>
+      </div>
+    </div>
+
+    <!-- Action Row -->
+    <div class="action-row hidden" id="actionRow">
+      <button class="done-btn" onclick="completeChallenge()">✅ Done — Next Player!</button>
+      <button class="skip-btn" onclick="skipChallenge()">😅 Chicken out (skip, -1pt)</button>
+    </div>
+
+    <!-- Scoreboard -->
+    <div class="scoreboard" id="scoreboard">
+      <div class="score-header">
+        <div class="score-title">🏆 Scoreboard</div>
+        <div class="round-count" id="roundCount">Round 0</div>
+      </div>
+      <div class="score-list" id="scoreList"></div>
+    </div>
+
+    <!-- Infinite mode end button -->
+    <button class="end-game-btn hidden" id="endGameBtn" onclick="endGame()">🏁 End Game & See Winner</button>
+  </div>
+
+  </div><!-- /gameScreen -->
+</div><!-- /container -->
+
+  <!-- WINNER SCREEN -->
+  <div id="winnerScreen" class="hidden">
+    <canvas id="confettiCanvas"></canvas>
+    <div class="winner-content">
+      <div class="winner-crown">👑</div>
+      <div class="winner-label" id="winnerLabel">BIG WINNER</div>
+      <div class="winner-names" id="winnerNames"></div>
+      <div class="winner-score" id="winnerScore"></div>
+      <div id="tiebreakerSection" class="hidden">
+        <div class="tiebreaker-msg">It's a tie! 🤝</div>
+        <button class="tiebreaker-btn" onclick="startTiebreaker()">⚡ Tiebreaker — 2 more turns each!</button>
+      </div>
+      <button class="play-again-btn" id="playAgainBtn" onclick="playAgain()">🔄 Play Again</button>
+    </div>
+  </div>
+
+<script>
+const PLAYER_COLORS = [
+  ['#ff6b35','#1a0d00'],
+  ['#ff3cac','#1a001a'],
+  ['#00f0ff','#001a1a'],
+  ['#ffe600','#1a1a00'],
+  ['#bf00ff','#1a001a'],
+  ['#39ff14','#001a00'],
+  ['#ff4757','#1a0000'],
+  ['#ffa502','#1a1000'],
+];
+
+const TRUTHS = [
+  // 😂 Embarrassing & Silly
+  ["🤫", "What's the most embarrassing thing that's ever happened to you at school?"],
+  ["😬", "Have you ever blamed someone else for something YOU did? Who?"],
+  ["🍕", "What's the weirdest food combo you secretly love?"],
+  ["👻", "Are you scared of the dark? Be honest!"],
+  ["📱", "What's the last thing you searched on YouTube?"],
+  ["😂", "What's the funniest thing you've ever done to get out of trouble?"],
+  ["🐛", "Have you ever eaten something off the floor?"],
+  ["🤥", "What's the biggest lie you've told your parents?"],
+  ["🦄", "If you had a superpower, what embarrassing thing would you use it for first?"],
+  ["🐔", "What are you most afraid of? No judgment!"],
+  ["🎵", "What's the cheesiest song you secretly love?"],
+  ["🛁", "How long is the longest you've gone without showering?"],
+  ["🐱", "Have you ever talked to your pet like they can understand you?"],
+  ["🍦", "What's the most childish thing you still do?"],
+  ["😴", "Have you ever fallen asleep somewhere really weird?"],
+  ["🎮", "What game have you rage-quit the hardest?"],
+  ["🧻", "Be honest — do you wash your hands after going to the bathroom every single time?"],
+  ["🤳", "What's the silliest selfie you've ever taken?"],
+  ["🎭", "What's a weird habit you have that no one knows about?"],
+  ["🌙", "Have you ever sleepwalked or talked in your sleep?"],
+  ["🍫", "Have you ever eaten something that wasn't yours without asking?"],
+  ["👀", "What's the nosiest thing you've ever done?"],
+  ["💭", "What's the weirdest dream you've ever had?"],
+  ["🤢", "What's the grossest thing you've ever done?"],
+  ["🎒", "What's the most embarrassing thing ever found in your school bag?"],
+  ["🦷", "Have you ever forgotten to brush your teeth and then lied about it?"],
+  ["🐜", "Have you ever accidentally swallowed a bug?"],
+  ["🎬", "What's the most embarrassing thing you've done when you thought no one was watching?"],
+  ["🏠", "Have you ever broken something at home and tried to hide it?"],
+  ["🤦", "What's the most recent stupid thing you did? Be honest!"],
+  ["🧦", "Have you ever worn the same socks two days in a row?"],
+  ["🤸", "Have you ever tripped over in public and pretended it didn't happen?"],
+  ["🐶", "Have you ever let your pet lick your face right after they licked something gross?"],
+  ["🎤", "What song do you secretly sing at full volume when nobody is home?"],
+  ["🧃", "What's a food you hated as a kid but secretly like now?"],
+  ["📚", "Have you ever copied someone's homework? Did you get caught?"],
+  ["🌈", "What's your most embarrassing childhood memory?"],
+  ["🎪", "Have you ever walked into a glass door or wall?"],
+  ["💤", "Have you ever snored in class or at a sleepover?"],
+  ["🦶", "What's the smelliest your feet have ever been?"],
+  // 💘 Crush & Romance
+  ["💘", "Do you currently have a crush? Nod once for yes, twice for no!"],
+  ["😍", "Describe your dream crush using only 3 emojis — the group has to guess what they're like!"],
+  ["💌", "Have you ever written a note or DM to a crush and then NOT sent it?"],
+  ["🫣", "Has your crush ever caught you staring at them?"],
+  ["🦋", "What's one thing your crush does that gives you butterflies?"],
+  ["📲", "Have you ever screenshotted something your crush posted?"],
+  ["💔", "Have you ever gotten friend-zoned? How did it feel?"],
+  ["🌹", "If you HAD to dedicate a song to your crush, what song would it be?"],
+  ["😳", "What's the most embarrassing thing you've done BECAUSE of a crush?"],
+  ["💝", "Have you ever doodled someone's name in your notebook?"],
+  ["🥰", "What's the cheesiest thing you'd do to impress a crush?"],
+  ["📖", "Have you ever read your own texts back and cringed?"],
+  ["🌟", "Have you ever pretended to like something just to impress someone?"],
+  ["🎭", "Act out how you act around your crush vs how you act normally — without saying who it is!"],
+  ["🤩", "Who is your celebrity crush? You HAVE to answer!"],
+  // 🗣️ Gossip & Secrets
+  ["🗣️", "What's the wildest rumour you've heard at school this year — don't say who it's about!"],
+  ["🤭", "Have you ever accidentally told someone's secret? What happened?"],
+  ["👂", "What's the most surprising thing you've overheard that you weren't supposed to?"],
+  ["🫢", "Have you ever spread a rumour, even a tiny one? Be honest!"],
+  ["📢", "Who in the group is most likely to spill a secret? Point at them!"],
+  ["🕵️", "Have you ever snooped through someone's phone or diary?"],
+  ["🙊", "What's one secret you're keeping from someone in this room right now?"],
+  ["😈", "Have you ever stirred drama between two other people on purpose?"],
+  ["📖", "Have you ever read someone's private messages without them knowing?"],
+  ["🎪", "Rate everyone in this group from biggest gossip to best secret-keeper!"],
+  ["🤐", "What's the biggest secret you've ever managed to keep?"],
+  ["🎯", "Without naming names, describe the most dramatic moment you've witnessed at school this year."],
+  ["🧨", "Have you ever been the one who started drama without meaning to?"],
+  ["📣", "What's something you've told ONE person as a secret but kind of hoped they'd spread?"],
+  // 🧠 Would You Rather / Deep
+  ["🤔", "Would you rather only speak in questions for a week, or only speak in rhymes?"],
+  ["🌍", "If you could swap lives with anyone in this group for a day, who would it be and why?"],
+  ["🏆", "What's your proudest moment that nobody knows about?"],
+  ["😬", "What's something you've always wanted to say to someone but never had the guts to?"],
+  ["🪞", "What's one thing you'd change about yourself if you could?"],
+  ["🌙", "What do you think about right before you fall asleep?"],
+  ["🧊", "What's the most awkward situation you've ever been stuck in?"],
+  ["🎭", "Who do you act most differently around — and why?"],
+  ["🔮", "What's one thing you're secretly really good at that nobody knows?"],
+  ["🌟", "What's one thing you wish your parents understood about you?"],
+  ["🤯", "What's the most mind-blowing fact you know?"],
+  ["🎲", "If your life was a TV show, what would it be called?"],
+];
+
+const DARES = [
+  // 🕺 Physical & Silly
+  ["🕺", "Do your best robot dance for 30 seconds straight!"],
+  ["🥚", "Talk in an accent for the next 3 rounds — any accent!"],
+  ["🤸", "Do 10 jumping jacks while singing your favourite song!"],
+  ["📸", "Make the ugliest face you can and hold it for 10 seconds!"],
+  ["🐸", "Hop around like a frog and say 'ribbit' every 5 seconds for a full minute!"],
+  ["🎤", "Sing the chorus of ANY song at full volume!"],
+  ["🤖", "Talk like a robot for the next 2 rounds!"],
+  ["🐒", "Act like a monkey for 1 full minute!"],
+  ["💃", "Try to do the worm!"],
+  ["🤡", "Make everyone in the group laugh in under 30 seconds — or lose a point!"],
+  ["🦩", "Stand on one leg until your next turn!"],
+  ["👄", "Say the alphabet backwards as fast as you can!"],
+  ["🧠", "Do the hardest tongue twister you know three times fast!"],
+  ["🎯", "Stare into someone's eyes without laughing for 30 seconds!"],
+  ["🧃", "Let the group give you a new silly nickname for the rest of the game!"],
+  ["📞", "Pretend to have a dramatic phone call for 30 seconds!"],
+  ["🐌", "Move in slow motion for the next 2 minutes!"],
+  ["🦆", "Waddle around like a duck quacking for 45 seconds!"],
+  ["🤪", "Do your best impression of a washing machine!"],
+  ["🌊", "Narrate everything you do for the next 3 minutes like a nature documentary!"],
+  ["😤", "Pretend you're a bodybuilder showing off your muscles for 30 seconds!"],
+  ["🎪", "Do a dramatic movie villain monologue for 30 seconds!"],
+  ["🧸", "Talk to an imaginary friend for 1 minute — tell them about your day!"],
+  ["🌈", "Speak only in questions for the next 3 rounds!"],
+  ["🪁", "Do your most impressive fake sneeze 5 times in a row!"],
+  ["🎠", "Spin around 10 times then try to walk in a straight line!"],
+  ["🦁", "Roar like a lion every time someone says your name for the next 2 rounds!"],
+  ["🧊", "Do your best impression of an ice cube melting — take a full minute!"],
+  ["🎻", "Pretend to play air violin to any song someone hums!"],
+  ["🐊", "Crawl around on all fours like a crocodile for 30 seconds!"],
+  ["🌀", "Do 5 cartwheels in a row (or attempt to)!"],
+  ["🎭", "Act out a dramatic death scene — make it last at least 20 seconds!"],
+  ["👁️", "Wink at the person to your left every 30 seconds for the next 2 rounds!"],
+  ["🐧", "Waddle like a penguin while reciting the months of the year!"],
+  ["🦈", "Do a full shark impression — include sounds, movement, and an attack!"],
+  ["🎪", "Do your best circus ringmaster impression and introduce every person in the group!"],
+  ["🥁", "Beatbox for 30 seconds without stopping!"],
+  ["🌵", "Stand completely still like a cactus for 1 full minute — no moving at all!"],
+  ["🤸", "Do a handstand against a wall for 10 seconds (or try your best)!"],
+  ["🦅", "Flap your arms like a bird and make bird noises for 45 seconds!"],
+  // 💘 Crush & Romance Dares
+  ["💌", "Without saying any names, describe your crush using only hand gestures — everyone gets 3 guesses!"],
+  ["😘", "Serenade your imaginary crush with the most dramatic love song you can make up on the spot!"],
+  ["💝", "Write a mushy Valentine's Day card to your fictional celebrity crush and read it out loud!"],
+  ["📱", "Let the group write a totally fake and embarrassing text to 'your crush' — but don't actually send it!"],
+  ["🌹", "Act out asking someone to a school dance in the most over-the-top dramatic way possible!"],
+  ["😍", "Stare deeply into someone's eyes and recite the cheesiest pickup line you know with a straight face!"],
+  ["🎤", "Sing a love song to a random object in the room like it's your one true love!"],
+  ["💍", "Fake-propose to an inanimate object — make it as dramatic as possible!"],
+  ["💞", "Write a love poem about a piece of furniture in the room and read it out dramatically!"],
+  ["🎬", "Act out a romantic movie scene all by yourself — play both characters!"],
+  // 🗣️ Gossip & Social Dares
+  ["🗣️", "Whisper a totally made-up (fake) rumour about yourself into everyone's ear one by one!"],
+  ["📰", "Invent a fake dramatic piece of school gossip and present it like a news anchor on TV!"],
+  ["🎭", "Do your best impression of the group's biggest gossip — no names allowed!"],
+  ["📡", "Pretend you're a secret agent reporting live on the most boring 'mission' you can imagine!"],
+  ["🤫", "Mime out a dramatic secret to the group — they have to guess what it is!"],
+  ["🏆", "Give everyone in the group a fake dramatic gossip title like 'Most Likely to Start Drama'!"],
+  ["📞", "Pretend to call your imaginary BFF and dish out totally fake gossip about a made-up person for 30 seconds!"],
+  // 🧠 Creative & Challenging
+  ["🧩", "Make up a 4-line rap about the person to your left — perform it now!"],
+  ["🎬", "Direct a 30-second silent movie using only people in the room as your actors!"],
+  ["📺", "Do a live commercial for the most boring object in the room — make it sound amazing!"],
+  ["🌮", "Describe your day like it was the most epic adventure story ever told!"],
+  ["🎲", "Let everyone in the group assign you a different silly walk — combine them all!"],
+  ["🧁", "Describe the last meal you ate like you're a food critic on a TV show!"],
+  ["🔭", "Invent a new dance move, give it a name, and teach it to the group!"],
+  ["🎯", "Do impressions of 3 different animals — the group votes on the best one!"],
+  ["🌍", "Explain how the internet works using only hand gestures — no words!"],
+  ["🎵", "Hum a song and keep humming it no matter what anyone says until someone guesses it!"],
+];
+
+let players = [];
+let currentPlayerIndex = 0;
+let roundCount = 0;
+let gameActive = false;
+
+// Game mode
+let gameMode = null;       // 'counted' | 'infinite'
+let turnsPerPlayer = 5;
+let turnsPlayed = {};
+let tiebreakerMode = false;
+let tiebreakerTurns = {};
+let tiebreakerPlayers = [];
+
+// ── SETUP ──────────────────────────────────────────────────────
+function selectMode(mode) {
+  gameMode = mode;
+  document.getElementById('modeCounted').classList.toggle('selected', mode === 'counted');
+  document.getElementById('modeInfinite').classList.toggle('selected', mode === 'infinite');
+  const picker = document.getElementById('turnsPickerRow');
+  if (mode === 'counted') picker.classList.remove('hidden');
+  else picker.classList.add('hidden');
+}
+
+function adjTurns(delta) {
+  turnsPerPlayer = Math.max(1, Math.min(20, turnsPerPlayer + delta));
+  document.getElementById('turnsVal').textContent = turnsPerPlayer;
+}
+
+function startGame() {
+  if (players.length < 1) { showToast('Add at least one player! 👆'); return; }
+  if (!gameMode) { showToast('Pick a game mode first! 👆'); return; }
+  turnsPlayed = {};
+  players.forEach(p => turnsPlayed[p.name] = 0);
+  currentPlayerIndex = 0;
+  roundCount = 0;
+  gameActive = true;
+  document.getElementById('setupScreen').classList.add('hidden');
+  document.getElementById('gameScreen').classList.remove('hidden');
+  if (gameMode === 'infinite') document.getElementById('endGameBtn').classList.remove('hidden');
+  renderPlayers();
+  updateScoreboard();
+  updateBanner();
+  hardResetCoin();
+}
+
+function getColors(index) {
+  return PLAYER_COLORS[index % PLAYER_COLORS.length];
+}
+
+// ── PLAYERS ────────────────────────────────────────────────────
+function addPlayer() {
+  const input = document.getElementById('playerInput');
+  const name = input.value.trim();
+  if (!name) return;
+  if (players.find(p => p.name.toLowerCase() === name.toLowerCase())) {
+    showToast('⚠️ That name is already added!'); return;
+  }
+  players.push({ name, score: 0, colorIdx: players.length });
+  if (gameActive) turnsPlayed[name] = 0;
+  input.value = '';
+  renderPlayers();
+  updateScoreboard();
+  if (gameActive) updateBanner();
+  input.focus();
+}
+
+document.getElementById('playerInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') addPlayer();
+});
+
+function removePlayer(index) {
+  const removed = players[index];
+  players.splice(index, 1);
+  delete turnsPlayed[removed.name];
+  if (players.length === 0) {
+    currentPlayerIndex = 0;
+  } else if (index < currentPlayerIndex) {
+    currentPlayerIndex = Math.max(0, currentPlayerIndex - 1);
+  } else if (index === currentPlayerIndex) {
+    if (currentPlayerIndex >= players.length) currentPlayerIndex = 0;
+  }
+  renderPlayers();
+  updateScoreboard();
+  if (gameActive) updateBanner();
+}
+
+function renderPlayers() {
+  const container = document.getElementById('playerTags');
+  container.innerHTML = '';
+  if (players.length === 0) {
+    const noMsg = document.createElement('div');
+    noMsg.className = 'no-players-msg';
+    noMsg.textContent = 'Add players to start! 👇';
+    container.appendChild(noMsg);
+    return;
+  }
+  players.forEach((p, i) => {
+    const [bg, textColor] = getColors(p.colorIdx);
+    const tag = document.createElement('div');
+    const isActive = gameActive && i === currentPlayerIndex;
+    tag.className = 'player-tag' + (isActive ? ' active' : '');
+    tag.style.background = bg;
+    tag.style.color = textColor === '#000' ? '#000' : '#fff';
+    tag.innerHTML = `${p.name} <button class="remove-btn" onclick="removePlayer(${i})">✕</button>`;
+    container.appendChild(tag);
+  });
+}
+
+function updateBanner() {
+  const banner = document.getElementById('currentPlayerBanner');
+  if (!gameActive || players.length === 0) { banner.style.display = 'none'; return; }
+  banner.style.display = 'block';
+  const p = players[currentPlayerIndex];
+  let turnInfo = '';
+  if (tiebreakerMode) {
+    const done = tiebreakerTurns[p.name] || 0;
+    turnInfo = ` — Tiebreaker ${done + 1}/2`;
+  } else if (gameMode === 'counted') {
+    const done = turnsPlayed[p.name] || 0;
+    turnInfo = ` — Turn ${done + 1}/${turnsPerPlayer}`;
+  }
+  document.getElementById('currentPlayerName').textContent = p.name + turnInfo;
+}
+
+// ── SHUFFLE QUEUE ──────────────────────────────────────────────
+let typeQueue = [];
+function nextType() {
+  if (typeQueue.length === 0) {
+    typeQueue = ['truth','truth','truth','dare','dare','dare'];
+    for (let i = typeQueue.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [typeQueue[i], typeQueue[j]] = [typeQueue[j], typeQueue[i]];
+    }
+  }
+  return typeQueue.pop();
+}
+
+// Pre-shuffled decks — work through the full pool in random order, reshuffle when exhausted
+let truthDeck = [], dareDeck = [];
+
+function shuffleArray(arr) {
+  const a = [...arr.keys()]; // array of indexes [0,1,2,...]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pickFrom(pool, deck) {
+  // Refill deck if empty
+  if (deck.length === 0) {
+    const fresh = shuffleArray(pool);
+    deck.push(...fresh);
+  }
+  return pool[deck.pop()];
+}
+
+// COIN STATE MACHINE
+// 'ready'     — READY overlay visible, can be tapped
+// 'flipping'  — mid-flip animation, blocked
+// 'landed'    — showing truth/dare result, blocked until done/skip
+// 'returning' — short return-to-ready animation, blocked
+let coinState = 'ready';
+let lastLandedAngle = 0;
+
+function getCoin()    { return document.getElementById('coin'); }
+function getNeutral() { return document.getElementById('coinNeutral'); }
+function getTapLbl()  { return document.getElementById('coinTapLabel'); }
+
+function showReadyFace() {
+  getNeutral().classList.remove('hidden-overlay');
+  getTapLbl().textContent = 'TAP TO FLIP';
+  getTapLbl().style.opacity = '';
+}
+function hideReadyFace() {
+  getNeutral().classList.add('hidden-overlay');
+  getTapLbl().style.opacity = '0';
+}
+
+function hardResetCoin() {
+  const coin = getCoin();
+  if (!coin) return;
+  coin.classList.remove('flipping-truth', 'flipping-dare', 'returning');
+  coin.style.animation = 'none';
+  coin.style.transition = 'none';
+  coin.style.transform = 'rotateY(0deg)';
+  void coin.offsetWidth;
+  coin.style.transform = '';
+  coin.style.animation = '';
+  lastLandedAngle = 0;
+  coinState = 'ready';
+  showReadyFace();
+}
+
+function returnToReady() {
+  coinState = 'returning';
+  hideReadyFace();
+
+  const coin = getCoin();
+  const from = lastLandedAngle;
+  const to = Math.ceil((from + 1) / 360) * 360;
+  const mid = from + (to - from) * 0.5 + 60;
+
+  coin.classList.remove('flipping-truth', 'flipping-dare', 'returning');
+  coin.style.animation = 'none';
+  coin.style.transition = 'none';
+  coin.style.transform = `rotateY(${from}deg)`;
+  coin.style.setProperty('--ret-from', from + 'deg');
+  coin.style.setProperty('--ret-mid',  mid  + 'deg');
+  coin.style.setProperty('--ret-to',   to   + 'deg');
+  void coin.offsetWidth;
+  coin.style.transform = '';
+  coin.style.animation = '';
+  coin.classList.add('returning');
+
+  function onReturnEnd(e) {
+    if (e.target !== coin) return;
+    coin.removeEventListener('animationend', onReturnEnd);
+    coin.classList.remove('returning');
+    coin.style.animation = 'none';
+    coin.style.transition = 'none';
+    coin.style.transform = `rotateY(${to}deg)`;
+    void coin.offsetWidth;
+    coin.style.transform = '';
+    coin.style.animation = '';
+    lastLandedAngle = 0;
+    coinState = 'ready';
+    showReadyFace();
+  }
+  coin.addEventListener('animationend', onReturnEnd);
+}
+
+function flipCoin() {
+  if (coinState !== 'ready') return;
+  if (players.length === 0) { showToast('Add at least one player first! 👆'); return; }
+
+  coinState = 'flipping';
+  gameActive = true;
+  hideReadyFace();
+
+  const coin = getCoin();
+  const result = nextType();
+
+  // Clean reset before animation
+  coin.classList.remove('flipping-truth', 'flipping-dare', 'returning');
+  coin.style.animation = 'none';
+  coin.style.transform = 'rotateY(0deg)';
+  void coin.offsetWidth;
+  coin.style.transform = '';
+  coin.style.animation = '';
+
+  coin.classList.add(result === 'truth' ? 'flipping-truth' : 'flipping-dare');
+
+  function onFlipEnd(e) {
+    if (e.target !== coin) return;
+    coin.removeEventListener('animationend', onFlipEnd);
+    coin.classList.remove('flipping-truth', 'flipping-dare');
+    lastLandedAngle = result === 'truth' ? 720 : 900;
+    coin.style.animation = 'none';
+    coin.style.transform = `rotateY(${lastLandedAngle}deg)`;
+    void coin.offsetWidth;
+    coin.style.animation = '';
+    coinState = 'landed';
+    pickChallenge(result);
+  }
+  coin.addEventListener('animationend', onFlipEnd);
+}
+
+function pickChallenge(type) {
+  const isTruth = type === 'truth';
+  const [emoji, text] = pickFrom(isTruth ? TRUTHS : DARES, isTruth ? truthDeck : dareDeck);
+  const card = document.getElementById('challengeCard');
+  card.className = 'challenge-card ' + type + '-card';
+  card.style.display = 'block';
+  document.getElementById('cardTypeLabel').textContent = type.toUpperCase();
+  document.getElementById('cardEmoji').textContent = emoji;
+  document.getElementById('cardText').textContent = text;
+  document.getElementById('actionRow').classList.remove('hidden');
+  const overlay = document.getElementById('chaosOverlay');
+  overlay.classList.remove('flash');
+  void overlay.offsetWidth;
+  overlay.classList.add('flash');
+  setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+}
+
+// ── TURN MANAGEMENT ────────────────────────────────────────────
+function completeChallenge() {
+  players[currentPlayerIndex].score += 2;
+  showToast(`🎉 +2 pts for ${players[currentPlayerIndex].name}!`);
+  advanceTurn();
+}
+
+function skipChallenge() {
+  players[currentPlayerIndex].score = Math.max(0, players[currentPlayerIndex].score - 1);
+  showToast(`😅 ${players[currentPlayerIndex].name} chickened out! -1 pt`);
+  advanceTurn();
+}
+
+function advanceTurn() {
+  if (players.length === 0) return;
+
+  document.getElementById('challengeCard').style.display = 'none';
+  document.getElementById('actionRow').classList.add('hidden');
+
+  const currentName = players[currentPlayerIndex].name;
+
+  if (tiebreakerMode) {
+    tiebreakerTurns[currentName] = (tiebreakerTurns[currentName] || 0) + 1;
+    const allDone = tiebreakerPlayers.every(p => (tiebreakerTurns[p.name] || 0) >= 2);
+    if (allDone) {
+      returnToReady();
+      setTimeout(() => showWinner(true), 900);
+      return;
+    }
+    // Advance to next tiebreaker player
+    let next = (currentPlayerIndex + 1) % players.length;
+    let loops = 0;
+    while (!tiebreakerPlayers.some(p => p.name === players[next].name)) {
+      next = (next + 1) % players.length;
+      if (++loops > players.length) break;
+    }
+    currentPlayerIndex = next;
+  } else {
+    turnsPlayed[currentName] = (turnsPlayed[currentName] || 0) + 1;
+
+    if (gameMode === 'counted') {
+      const allDone = players.every(p => (turnsPlayed[p.name] || 0) >= turnsPerPlayer);
+      if (allDone) {
+        returnToReady();
+        setTimeout(() => showWinner(false), 900);
+        return;
+      }
+      // Skip players who've used all turns
+      let next = (currentPlayerIndex + 1) % players.length;
+      let loops = 0;
+      while ((turnsPlayed[players[next].name] || 0) >= turnsPerPlayer) {
+        next = (next + 1) % players.length;
+        if (++loops > players.length) break;
+      }
+      currentPlayerIndex = next;
+    } else {
+      currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+    }
+
+    if (currentPlayerIndex === 0) roundCount++;
+    document.getElementById('roundCount').textContent = `Round ${roundCount}`;
+  }
+
+  returnToReady();
+  renderPlayers();
+  updateScoreboard();
+  updateBanner();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── END GAME (infinite mode) ────────────────────────────────────
+function endGame() {
+  if (coinState === 'landed') { showToast('Finish the current turn first!'); return; }
+  showWinner(false);
+}
+
+// ── WINNER SCREEN ───────────────────────────────────────────────
+function showWinner(fromFinalTiebreaker) {
+  stopConfetti();
+  document.getElementById('gameScreen').classList.add('hidden');
+  const ws = document.getElementById('winnerScreen');
+  ws.classList.remove('hidden');
+
+  const maxScore = Math.max(...players.map(p => p.score));
+  const winners = players.filter(p => p.score === maxScore);
+  const isTie = winners.length > 1 && !fromFinalTiebreaker;
+
+  const labelEl   = document.getElementById('winnerLabel');
+  const namesEl   = document.getElementById('winnerNames');
+  const scoreEl   = document.getElementById('winnerScore');
+  const tbSection = document.getElementById('tiebreakerSection');
+  const againBtn  = document.getElementById('playAgainBtn');
+
+  namesEl.textContent = winners.map(w => w.name).join(' & ');
+  scoreEl.textContent = `${maxScore} point${maxScore !== 1 ? 's' : ''}`;
+
+  if (isTie) {
+    labelEl.textContent = "IT'S A TIE! 🤝";
+    tbSection.classList.remove('hidden');
+    againBtn.classList.add('hidden');
+    tiebreakerPlayers = winners;
+  } else {
+    labelEl.textContent = winners.length > 1 ? 'CO-WINNERS!' : 'BIG WINNER!';
+    tbSection.classList.add('hidden');
+    againBtn.classList.remove('hidden');
+    startConfetti();
+  }
+}
+
+function startTiebreaker() {
+  tiebreakerMode = true;
+  tiebreakerTurns = {};
+  tiebreakerPlayers.forEach(p => { tiebreakerTurns[p.name] = 0; });
+
+  document.getElementById('winnerScreen').classList.add('hidden');
+  document.getElementById('gameScreen').classList.remove('hidden');
+
+  // Set to first tied player
+  const firstIdx = players.findIndex(p => p.name === tiebreakerPlayers[0].name);
+  currentPlayerIndex = firstIdx >= 0 ? firstIdx : 0;
+
+  hardResetCoin();
+  renderPlayers();
+  updateScoreboard();
+  updateBanner();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function playAgain() {
+  stopConfetti();
+  players = [];
+  turnsPlayed = {};
+  tiebreakerMode = false;
+  tiebreakerPlayers = [];
+  tiebreakerTurns = {};
+  currentPlayerIndex = 0;
+  roundCount = 0;
+  gameActive = false;
+  gameMode = null;
+  turnsPerPlayer = 5;
+  typeQueue = [];
+  truthDeck = [];
+  dareDeck = [];
+  document.getElementById('turnsVal').textContent = '5';
+  document.getElementById('modeCounted').classList.remove('selected');
+  document.getElementById('modeInfinite').classList.remove('selected');
+  document.getElementById('turnsPickerRow').classList.add('hidden');
+  document.getElementById('endGameBtn').classList.add('hidden');
+  document.getElementById('winnerScreen').classList.add('hidden');
+  document.getElementById('gameScreen').classList.add('hidden');
+  document.getElementById('setupScreen').classList.remove('hidden');
+  renderPlayers();
+}
+
+// ── SCOREBOARD ─────────────────────────────────────────────────
+function updateScoreboard() {
+  const list = document.getElementById('scoreList');
+  if (!list) return;
+  list.innerHTML = '';
+  if (players.length === 0) return;
+  const sorted = [...players].sort((a, b) => b.score - a.score);
+  const maxScore = sorted[0].score;
+  sorted.forEach((p, i) => {
+    const [bg] = getColors(p.colorIdx);
+    const isLeader = p.score === maxScore && p.score > 0;
+    const row = document.createElement('div');
+    row.className = 'score-row' + (isLeader ? ' leader' : '');
+    const initials = p.name.slice(0, 2).toUpperCase();
+    let turnsInfo = '';
+    if (gameMode === 'counted' && !tiebreakerMode) {
+      const done = turnsPlayed[p.name] || 0;
+      turnsInfo = `<span style="font-size:0.7rem;color:var(--text-muted);margin-left:4px">${done}/${turnsPerPlayer}</span>`;
+    }
+    row.innerHTML = `
+      <div class="score-avatar" style="background:${bg};color:${p.colorIdx < 4 ? '#000' : '#fff'}">${initials}</div>
+      <div class="score-name">${p.name}${turnsInfo}</div>
+      <div class="score-pts">${p.score} pts</div>
+      <div class="score-badge">${isLeader ? '👑' : (i === sorted.length - 1 && sorted.length > 1 ? '🥲' : '')}</div>
+    `;
+    list.appendChild(row);
+  });
+}
+
+// ── CONFETTI ────────────────────────────────────────────────────
+let confettiAnimId = null;
+const CONFETTI_COLORS = ['#ff3cac','#c2185b','#9333ea','#f9a825','#ff6b35','#43a047','#00897b','#1976d2','#fce4ec','#fff176'];
+
+function startConfetti() {
+  const canvas = document.getElementById('confettiCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const pieces = Array.from({ length: 150 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height,
+    w: Math.random() * 12 + 5,
+    h: Math.random() * 6 + 3,
+    color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+    rot: Math.random() * Math.PI * 2,
+    rotSpeed: (Math.random() - 0.5) * 0.12,
+    vx: (Math.random() - 0.5) * 2.5,
+    vy: Math.random() * 3.5 + 1.5,
+    shape: Math.random() < 0.3 ? 'circle' : 'rect',
+  }));
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      if (p.shape === 'circle') {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      }
+      ctx.restore();
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.rotSpeed;
+      if (p.y > canvas.height + 20) {
+        p.y = -20;
+        p.x = Math.random() * canvas.width;
+      }
+    });
+    confettiAnimId = requestAnimationFrame(draw);
+  }
+  if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+  draw();
+}
+
+function stopConfetti() {
+  if (confettiAnimId) { cancelAnimationFrame(confettiAnimId); confettiAnimId = null; }
+  const canvas = document.getElementById('confettiCanvas');
+  if (canvas) canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+}
+
+// ── TOAST ───────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+</script>
+</body>
+</html>
